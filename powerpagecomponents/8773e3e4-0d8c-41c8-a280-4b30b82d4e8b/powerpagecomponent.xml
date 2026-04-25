@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="8773e3e4-0d8c-41c8-a280-4b30b82d4e8b">
+  <content>{"value":"sharepoint.com;microsoftonline.com"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>OnlineDomains</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>db39f2d4-3f2e-4acc-b183-1d2e23842d19</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

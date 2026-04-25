@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="b0df341f-6433-4c2e-b7c7-e9623b2ee5ae">
+  <content>{"description":"Site setting that determines if the language code is included in the portal URL.","value":"False"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>MultiLanguage/DisplayLanguageCodeInURL</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>db39f2d4-3f2e-4acc-b183-1d2e23842d19</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

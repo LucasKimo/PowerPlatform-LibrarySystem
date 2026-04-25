@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="21f31ce0-893d-f111-88b5-7c1e528a11e5">
+  <content>{"botschemaname":"crb27_1aa47fc1-b61e-42e1-b401-e356a54b0525","configjson":"{\"skillConfigViewName\":\"DXI Library Portal bot Answers\"}"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Bot Consumer</name>
+  <powerpagecomponenttype>27</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>db39f2d4-3f2e-4acc-b183-1d2e23842d19</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

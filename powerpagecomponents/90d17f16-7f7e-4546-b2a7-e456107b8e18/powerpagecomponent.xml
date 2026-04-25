@@ -1,0 +1,10 @@
+<powerpagecomponent powerpagecomponentid="90d17f16-7f7e-4546-b2a7-e456107b8e18">
+  <iscustomizable>1</iscustomizable>
+  <name>Authentication/OpenAuth/Microsoft/ClientSecret</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>db39f2d4-3f2e-4acc-b183-1d2e23842d19</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

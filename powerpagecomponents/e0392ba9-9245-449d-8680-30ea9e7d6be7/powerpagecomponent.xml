@@ -1,0 +1,12 @@
+<powerpagecomponent powerpagecomponentid="e0392ba9-9245-449d-8680-30ea9e7d6be7">
+  <content>{"enablerating":false,"enabletracking":false,"excludefromsearch":false,"hiddenfromsitemap":true,"isroot":true,"pagetemplateid":"66e7e327-2df0-4c97-8d35-731bfa528f44","parentpageid":"072c63c5-d0aa-4592-b00a-40f3780c3b97","partialurl":"profile","publishingstateid":"6e3cd6e1-4d9c-4953-8b0c-1f6f6e6b2702","sharedpageconfiguration":false,"title":"Profile"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Profile</name>
+  <powerpagecomponenttype>2</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>db39f2d4-3f2e-4acc-b183-1d2e23842d19</powerpagesiteid>
+  </powerpagesiteid>
+  <searchcontent>ProfileProfile</searchcontent>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

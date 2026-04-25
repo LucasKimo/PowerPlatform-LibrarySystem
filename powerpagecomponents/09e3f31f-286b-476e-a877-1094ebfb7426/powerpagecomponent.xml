@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="09e3f31f-286b-476e-a877-1094ebfb7426">
+  <content>{"pageid":"6b9ca5e2-28d6-4f4e-8296-55f781f96571"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Access Denied</name>
+  <powerpagecomponenttype>13</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>db39f2d4-3f2e-4acc-b183-1d2e23842d19</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

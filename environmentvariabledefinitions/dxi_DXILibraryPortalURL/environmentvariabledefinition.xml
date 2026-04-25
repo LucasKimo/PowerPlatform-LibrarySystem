@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="dxi_DXILibraryPortalURL">
+  <description default="URL of the DXI Library Portal">
+    <label description="URL of the DXI Library Portal" languagecode="1033" />
+  </description>
+  <displayname default="DXI Library Portal URL">
+    <label description="DXI Library Portal URL" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

@@ -1,0 +1,19 @@
+<powerpagecomponent powerpagecomponentid="135db494-1f03-85ad-4009-9819e321f233">
+  <content>{
+  "filecontent": null,
+  "type": 756150000,
+  "display_name": "Site name",
+  "value": "DXI Library"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Site name</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>db39f2d4-3f2e-4acc-b183-1d2e23842d19</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>6492ecf8-494b-472d-8d72-a045ce3c617f</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

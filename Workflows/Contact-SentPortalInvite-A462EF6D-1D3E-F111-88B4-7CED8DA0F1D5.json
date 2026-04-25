@@ -1,0 +1,227 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "dxi_sharedcommondataserviceforapps_0c799"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "DXI Library Portal ID (dxi_DXILibraryPortalID)": {
+          "defaultValue": "db39f2d4-3f2e-4acc-b183-1d2e23842d19",
+          "type": "String",
+          "metadata": {
+            "schemaName": "dxi_DXILibraryPortalID",
+            "description": "ID of the DXI Library Portal"
+          }
+        },
+        "DXI Library Portal URL (dxi_DXILibraryPortalURL)": {
+          "defaultValue": "https://dxi-library-lucas-dev.powerappsportals.com/",
+          "type": "String",
+          "metadata": {
+            "schemaName": "dxi_DXILibraryPortalURL",
+            "description": "URL of the DXI Library Portal"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "splitOn": "@triggerBody()['rows']",
+          "metadata": {
+            "operationMetadataId": "5cbe0c6a-c70f-4b5b-b75b-8593ca72ee81"
+          },
+          "type": "Request",
+          "kind": "ApiConnection",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "entity": {
+                        "type": "object",
+                        "properties": {
+                          "contactid": {
+                            "title": "Contact",
+                            "type": "string",
+                            "format": "guid"
+                          },
+                          "fullname": {
+                            "title": "Full Name",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "contactid",
+                          "fullname"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "entity"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "rows"
+              ]
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['shared_commondataserviceforapps']['connectionId']"
+              }
+            },
+            "operationId": "RecordSelected",
+            "parameters": {
+              "entityName": "contacts"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Add_a_new_row_-_Portal_Invitation": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "945fb875-58ca-4b85-9945-bc11334710fb"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "adx_invitations",
+              "item/adx_name": "Portal Invitation - ",
+              "item/adx_type": 756150000,
+              "item/adx_expirydate": "@addDays(utcNow(), 7)",
+              "item/adx_inviteContact@odata.bind": "/contacts/@{triggerBody()?['entity']['contactid']}",
+              "item/adx_maximumredemptions": 1,
+              "item/statuscode": 756150000,
+              "item/mspp_websiteid@odata.bind": "/mspp_websites/@{parameters('DXI Library Portal ID (dxi_DXILibraryPortalID)')}"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Add_a_new_row_-_Email_Message": {
+          "runAfter": {
+            "Add_a_new_row_-_Portal_Invitation": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f43917c2-f685-4610-811f-ec5430eaf9b7"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "emails",
+              "item/activitypointer_activity_parties": [
+                {
+                  "participationtypemask": "2",
+                  "partyid@odata.bind": "/contacts/@{triggerBody()?['entity']?['contactid']}"
+                },
+                {
+                  "participationtypemask": "1",
+                  "partyid@odata.bind": "/systemusers/d9e4f098-e334-f111-88b3-7ced8da11b7a"
+                }
+              ],
+              "item/description": "Hi, @{triggerBody()?['entity']['fullname']}, <br>\n<br>\nYou have been invited to access the DXI Library Portal. Click the link below to set up your accountn and start browsing our title collection.<br>\n<br>\n<a href=\"@{parameters('DXI Library Portal URL (dxi_DXILibraryPortalURL)')}Account/Login/Register?returnUrl=/profile/&invitationCode=@{outputs('Add_a_new_row_-_Portal_Invitation')?['body/adx_invitationcode']}\">Click Here to Access Your Portal</a> <br>\n<br>\nThis link will expire in 7 days. <br>\n<br>\nRegards, <br>\nDXI Library Team",
+              "item/regardingobjectid_contact_email@odata.bind": "/contacts/@{triggerBody()?['entity']?['contactid']}",
+              "item/subject": "You Have Been Invited to the DXI Library Portal"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Perform_a_bound_action_-_Send_Portal_Invite": {
+          "runAfter": {
+            "Add_a_new_row_-_Email_Message": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ca4771ec-8134-4bb9-ba74-096ade7d31f9"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "PerformBoundAction",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "emails",
+              "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+              "recordId": "@outputs('Add_a_new_row_-_Email_Message')?['body/activityid']",
+              "item/IssueSend": false
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Update_a_row_-_Update_Invitation_to_Sent": {
+          "runAfter": {
+            "Perform_a_bound_action_-_Send_Portal_Invite": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "44cfd8aa-205d-4c82-9de5-c6b7d4ba70bc"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "adx_invitations",
+              "recordId": "@outputs('Add_a_new_row_-_Portal_Invitation')?['body/adx_invitationid']"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

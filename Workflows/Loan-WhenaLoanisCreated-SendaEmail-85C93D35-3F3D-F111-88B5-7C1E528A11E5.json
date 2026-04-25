@@ -1,0 +1,149 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "dxi_sharedcommondataserviceforapps_0c799"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedoffice365_c112c"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added_-_Loans": {
+          "metadata": {
+            "operationMetadataId": "be204684-ac98-4ef3-a363-ab97895fda1b"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "dxi_loan",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition_-_Check_if_Member_Has_Value": {
+          "actions": {
+            "Get_a_row_by_ID_-_Get_Member_Contact": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "3888f224-f2e7-4a63-a9c7-dca2a2185109"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "contacts",
+                  "recordId": "@triggerOutputs()?['body/_dxi_memberid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Get_a_row_by_ID_-_Get_Title": {
+              "runAfter": {
+                "Get_a_row_by_ID_-_Get_Member_Contact": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ff3cfd79-70c4-4a82-a968-e4a46b24956f"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "dxi_titles",
+                  "recordId": "@triggerOutputs()?['body/_dxi_titleid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Send_an_email_(V2)_-_Send_Loan_Confirmation_Email": {
+              "runAfter": {
+                "Get_a_row_by_ID_-_Get_Title": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8fd00129-88a0-45f4-90c3-51791472cb24"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage/To": "@outputs('Get_a_row_by_ID_-_Get_Member_Contact')?['body/emailaddress1']",
+                  "emailMessage/Subject": "Your Loan Confirmation - DXI Library",
+                  "emailMessage/Body": "<p>Hi @{outputs('Get_a_row_by_ID_-_Get_Member_Contact')?['body/firstname']},<br>\n<br>\nThank you for borrowing from DXI Library. Your loan has been successfully created and the details are below:<br>\n<br>\nTItle: @{outputs('Get_a_row_by_ID_-_Get_Title')?['body/dxi_name']}<br>\nLoan Date: @{formatDateTime(convertFromUtc(utcNow(), 'E. Australia Standard Time'), 'dd/MM/yyyy')}<br>\n<br>\nIf you have any questions, please don't hesitate to ask.<br>\n<br>\nRegards,<br>\nDXI Library Team</p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@empty(triggerOutputs()?['body/_dxi_memberid_value'])",
+                  "@false"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "85b7402e-411e-4415-8b9f-c81a3e53c572"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

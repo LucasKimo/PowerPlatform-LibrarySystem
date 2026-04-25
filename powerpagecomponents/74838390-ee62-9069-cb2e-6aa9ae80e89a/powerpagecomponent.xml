@@ -1,0 +1,19 @@
+<powerpagecomponent powerpagecomponentid="74838390-ee62-9069-cb2e-6aa9ae80e89a">
+  <content>{
+  "filecontent": null,
+  "type": 756150000,
+  "display_name": "Logo URL",
+  "value": "/DynamXWhitelogo.png"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Logo URL</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>db39f2d4-3f2e-4acc-b183-1d2e23842d19</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>6492ecf8-494b-472d-8d72-a045ce3c617f</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>
